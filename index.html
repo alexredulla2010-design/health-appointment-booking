@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redulla CS 3 Q4 FA 2</title>
+</head>
+<body>
+
+<h2>Appointment Booking Form</h2>
+<form onsubmit="return printSummary();">
+    <!-- customer has to input their full name -->
+    <label for="fullname">Patient Name: </label><br>
+    <input type="text" id="fullname" required><br><br>
+
+    <!-- customer has to input their id number -->
+    <label for="idnumber">ID #: </label><br>
+    <input type="text" id="idnumber" required><br><br>
+
+    <!-- customer has to drop down a menu of services and select an order -->
+    <label for="service">Service: </label><br>
+    <select id="service">
+        <option value="dental">Dental Check-up (PHP 850)</option>
+        <option value="eye">Eye Check-up (PHP 900)</option>
+        <option value="physical">Physical Exam (PHP 800)</option>
+    </select><br><br>
+
+    <!-- customer has to indicate the number of sessions needed from a range of 1 to 3-->
+    <label for="sessions">Sessions (max of 3): </label><br>
+    <input type="number" id="sessions" min="1" max="3"><br><br>
+
+    <!-- customer has to select customer type (regular or pwd/senior citizen) -->
+    <label for="custType">Customer Type:</label><br>
+    <select id="custType">
+        <option value="regular">Regular</option>
+        <option value="needsdiscount">PWD/Senior</option>
+    </select><br><br>
+
+    <!-- sumbit button the customer has to press to get appointment summary -->
+    <input type="submit" value="Book Appointment">
+</form>
+
+<p id="output"></p>
+
+<script>
+// compute the customer's subtotal
+function calculateSubtotal(service, sessions) {
+    let price;
+    if (service === "dental") {
+        price = 850;
+    } else if (service === "eye") {
+        price = 900;
+    } else if (service === "physical") {
+        price = 800;
+    } else {
+        return "Service not found";
+    }
+    return price * sessions;
+}
+
+// compute the customer's discount
+function calculateDiscount(total, custType) {
+    if (custType === "needsdiscount") {
+        return total * 0.15;
+    }
+    return 0;
+}
+
+// print all the info back to the customer
+function printSummary() {
+    // get values from the customer's input
+    let name = document.getElementById("fullname").value;
+    let id = document.getElementById("idnumber").value;
+    let service = document.getElementById("service").value;
+    let sessions = parseInt(document.getElementById("sessions").value);
+    let custType = document.getElementById("custType").value;
+
+    // compute the total price
+    let subtotal = calculateSubtotal(service, sessions);
+    let discount = calculateDiscount(subtotal, custType);
+    let total = subtotal - discount;
+
+    // print the service label
+    let servicelabel;
+    if (service === "dental") {
+        servicelabel = "Dental Check-up (PHP 850)";
+    } else if (service === "eye") {
+        servicelabel = "Eye Check-up (PHP 900)";
+    } else if (service === "physical") {
+        servicelabel = "Physical Exam (PHP 800)";
+    }
+
+    // print the information
+    document.getElementById("output").innerHTML = 
+        `<p><strong>Appointment Summary</strong></p>
+        <p>Name: ${name}</p>
+        <p>ID #: ${id}</p>
+        <p>Order: ${servicelabel}</p>
+        <p>Quantity: ${sessions}</p>
+        <p>Subtotal: PHP ${subtotal}</p>
+        <p>Discount: PHP ${discount}</p>
+        <p>Total: PHP ${total}</p>
+        <p>Thank you for booking with us!</p>`;
+    return false;
+}
+</script>
+</body>
+</html>
